@@ -1,0 +1,241 @@
+/* ===============================
+🌍 GLOBAL RESET
+=============================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+/* ===============================
+🌿 LOGIN PAGE BACKGROUND
+=============================== */
+.login-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===============================
+🌾 CHATBOT PAGE BACKGROUND
+=============================== */
+.chat-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("https://images.unsplash.com/photo-1598514982864-8aa36e91d7a6");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===============================
+🧠 CHATBOT WRAPPER
+=============================== */
+.app {
+  width: 100%;
+  max-width: 920px;
+  padding: 32px 26px;
+  background: rgba(15, 30, 25, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  margin: auto; /* Ensure centered */
+}
+
+/* ===============================
+🌾 TITLE
+=============================== */
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 28px;
+  letter-spacing: 0.6px;
+}
+
+/* ===============================
+💬 CHAT HISTORY
+=============================== */
+.chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* ===============================
+🧍 USER BUBBLE
+=============================== */
+.chat-bubble.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #ffd166, #fcbf49);
+  color: #2f3e46;
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px 18px;
+  max-width: 70%;
+  font-weight: 500;
+}
+
+/* ===============================
+🤖 BOT BUBBLE
+=============================== */
+.chat-bubble.bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #2f3e46;
+  padding: 18px;
+  border-radius: 18px 18px 18px 4px;
+  max-width: 75%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* 🩺 Disease highlight */
+.chat-bubble.bot .disease {
+  margin-top: 10px;
+  padding: 10px;
+  background: #eef7ff;
+  border-left: 5px solid #4a90e2;
+  border-radius: 8px;
+  color: #1a365d;
+  font-weight: 600;
+}
+
+/* ===============================
+💬 INPUT AREA
+=============================== */
+.chat-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.chat-box textarea {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 28px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+  resize: none;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+}
+
+.chat-box textarea::placeholder {
+  color: #d8f3dc;
+}
+
+/* ===============================
+🎤 MIC BUTTON
+=============================== */
+.chat-box button[title="Speak"] {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #52b788;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, background 0.3s ease;
+}
+
+.chat-box button[title="Speak"]:hover {
+  background: #40916c;
+  transform: scale(1.1);
+}
+
+/* 🎙️ Mic pulse */
+@keyframes micPulse {
+  0% { box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.7); }
+  70% { box-shadow: 0 0 0 18px rgba(82, 183, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(82, 183, 136, 0); }
+}
+
+.mic-listening {
+  animation: micPulse 1.4s infinite;
+}
+
+/* ===============================
+📤 SEND BUTTON
+=============================== */
+.chat-box button:last-child {
+  padding: 14px 26px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  font-size: 16px;
+  background: linear-gradient(135deg, #ffd166, #fcbf49);
+  cursor: pointer;
+}
+
+/* ===============================
+📱 MOBILE
+=============================== */
+@media (max-width: 700px) {
+  .app {
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .chat-box {
+    flex-direction: column;
+  }
+
+  .chat-box button {
+    width: 100%;
+  }
+}
+/* ✨ Typing animation */
+.chat-bubble.typing {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 12px 18px;
+}
+
+.chat-bubble.typing .dot {
+  width: 8px;
+  height: 8px;
+  background: #555;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+.chat-bubble.typing .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.chat-bubble.typing .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0% { opacity: 0.2; }
+  20% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+

@@ -1,0 +1,78 @@
+/* Full page background – same as login theme */
+.landing-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("../assets/baby-plant.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+/* Title */
+.landing-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+/* Subtitle */
+.landing-subtitle {
+  font-size: 18px;
+  color: #e8f5e9;
+  margin-bottom: 40px;
+}
+
+/* Cards container */
+.mode-cards {
+  display: flex;
+  gap: 40px;
+}
+
+/* Individual card */
+.mode-card {
+  width: 260px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mode-card h3 {
+  margin-top: 15px;
+  font-size: 20px;
+  color: #2e7d32;
+}
+
+.mode-card p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 8px;
+}
+
+/* Hover effect */
+.mode-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Emoji size */
+.mode-card {
+  font-size: 40px;
+}
+
+/* Responsive (mobile) */
+@media (max-width: 700px) {
+  .mode-cards {
+    flex-direction: column;
+  }
+}
